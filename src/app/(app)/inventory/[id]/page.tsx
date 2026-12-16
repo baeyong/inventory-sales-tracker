@@ -56,7 +56,16 @@ export default async function ItemPage({
     <div className="flex flex-col gap-3">
       <BackLink href={back.href} label={back.label} />
 
-      <ItemForm item={item} categories={categories} boxes={boxes} />
+      {/* Keyed by updated_at so a save anywhere on this page (e.g. editing the
+          grading result) rebuilds this form from the fresh row. Its fields only
+          read their values when first drawn; without the key they'd keep the
+          old grade and value, and saving this form would write them back. */}
+      <ItemForm
+        key={item.updated_at}
+        item={item}
+        categories={categories}
+        boxes={boxes}
+      />
 
       {/* Separate forms, so they sit below the item form in its left column */}
       <div className={`${detailGrid} mt-1`}>
